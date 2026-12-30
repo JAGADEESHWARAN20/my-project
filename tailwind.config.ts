@@ -1,44 +1,43 @@
-import type { Config } from "tailwindcss";
+import type { Config } from 'tailwindcss';
 
 const config: Config = {
   content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './lib/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
       colors: {
-        primary: "#070F2B",
-        secondary: "#1B1A55",
-        accent: "#535C91",
-        background: "#9290C3",
-        // Add more custom colors here as needed
-      },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+        canvas: '#06070A',
+        surface: 'rgba(255, 255, 255, 0.035)',
+        ink: {
+          DEFAULT: '#F4F4F5',
+          muted: '#A1A1AA',
+          subtle: '#71717A',
+        },
+        cobalt: {
+          DEFAULT: '#3B82F6',
+          hover: '#60A5FA',
+        },
       },
       fontFamily: {
-        inter: ['Inter', 'sans-serif'],
+        display: ['"Coolvetica"', '"CreatoDisplay"', 'sans-serif'],
+        'display-cond': ['"Coolvetica Cond"', '"Coolvetica"', 'sans-serif'],
+        sans: ['"CreatoDisplay"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       screens: {
-        xsm: "200px",
-        sm: "375px",
-        md: "768px",
-        lg: "1024px",
-        xl: "1180px",
-        xxl: "1536px",
+        xsm: '320px',
+        sm: '480px',
+        md: '768px',
+        lg: '1024px',
+        xl: '1280px',
+        xxl: '1440px',
       },
-      cursor: {
-        lg: `url('https://freeiconshop.com/wp-content/uploads/edd/cursor-flat.png'), _pointer`,
+      borderRadius: {
+        bento: '20px',
+        media: '12px',
       },
-    },
-  },
-  variants: {
-    extend: {
-      rotate: ['group-hover'],
     },
   },
   plugins: [],

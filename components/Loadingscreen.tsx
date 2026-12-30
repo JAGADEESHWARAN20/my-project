@@ -1,124 +1,151 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
+import anime from 'animejs';
+import { formatPreloaderProgress } from '../lib/geometry';
 
-const LoadingScreen: React.FC<{ onLoadingComplete: () => void }> = ({ onLoadingComplete }) => {
-  const [loading, setLoading] = useState(0);
-  const loadingRef = useRef<HTMLDivElement>(null);
-  const loadingLineRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
+interface LoadingScreenProps {
+  onComplete: () => void;
+}
+
+const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
+  const [percent, setPercent] = useState(0);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const centerRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const counterRef = useRef<HTMLDivElement>(null);
+  const completedRef = useRef(false);
 
   useEffect(() => {
-    // Interval to update loading number
-    const interval = setInterval(() => {
-      setLoading((prevLoading) => {
-        if (prevLoading < 100) {
-          return prevLoading + 1;
-        } else {
-          clearInterval(interval);
-          return prevLoading;
+    const overlay = overlayRef.current;
+    const center = centerRef.current;
+    const bar = barRef.current;
+    const counter = counterRef.current;
+
+    const progressState = { value: 0 };
+
+    const tl = anime.timeline({
+      easing: 'easeInOutCubic',
+    });
+
+    tl.add({
+      targets: progressState,
+      value: 100,
+      duration: 1550,
+      round: 1,
+      update: () => {
+        setPercent(progressState.value);
+        if (bar) {
+          bar.style.transform = `scaleX(${progressState.value / 100})`;
         }
-      });
-    }, 50); // Update every 50ms
-
-    // Create a timeline for the animations
-    const timeline = gsap.timeline({
-      onComplete: onLoadingComplete
+      },
     });
 
-    // Add text animation to the timeline
-    timeline.to(textRef.current, {
-      y: 0,
-      duration: 2,
-      ease: 'power2.inOut',
-      onComplete: () => {
-        timeline.to(textRef.current, {
-          opacity: 0,
-          duration: 1,
-        })
-      }
-    }, 0); // Start at time 0
+    if (center) {
+      tl.add(
+        {
+          targets: center,
+          opacity: [1, 0],
+          scale: [1, 0.92],
+          duration: 300,
+          easing: 'easeInQuad',
+        },
+        '+=60',
+      );
+    }
 
-    // Add loading line animation to the timeline
-    timeline.to(loadingLineRef.current, {
-      width: '80%',
-      duration: 3,
-      ease: 'power2.inOut',
-      onComplete: () => {
-        timeline.to(loadingLineRef.current, {
-          opacity: 0,
-        }),
-          timeline.to(loadingRef.current, {
-            height: 0,
-            y: 0,
-            duration: 1,
-            ease: 'power2.inOut',
-            onComplete: () => {
-              timeline.to(loadingRef.current, {
-                opacity: 0,
-                duration: 2,
-              })
+    if (counter) {
+      tl.add(
+        {
+          targets: counter,
+          opacity: [1, 0],
+          translateY: [0, -16],
+          duration: 280,
+          easing: 'easeInQuad',
+        },
+        '-=260',
+      );
+    }
+
+    if (overlay) {
+      tl.add(
+        {
+          targets: overlay,
+          translateY: ['0%', '-100%'],
+          duration: 620,
+          easing: 'easeInOutQuart',
+          complete: () => {
+            if (!completedRef.current) {
+              completedRef.current = true;
+              onComplete();
             }
-          });
-      }
-    }, 0); // Start at time 0
+          },
+        },
+        '-=140',
+      );
+    }
 
-    // Animate the container's background gradient
-    const gradientAnimation = gsap.timeline({ repeat: -1, yoyo: true });
-    gradientAnimation.to(loadingRef.current, {
-      background: '#0000',
-      duration: 5,
-      ease: '2s',
-      onComplete: () => {
-        gradientAnimation.to(loadingRef.current, {
-          opacity: 0,
-          duration: 1,
-        })
-      }
-    });
-
-
-    return () => clearInterval(interval);
-  }, [onLoadingComplete]);
+    return () => {
+      anime.remove(progressState);
+      if (center) anime.remove(center);
+      if (counter) anime.remove(counter);
+      if (overlay) anime.remove(overlay);
+    };
+  }, [onComplete]);
 
   return (
-    <div ref={loadingRef} style={styles.loadingContainer}>
-      <div ref={textRef} style={styles.loadingText}>{loading}%</div>
-      <div ref={loadingLineRef} style={styles.loadingLine}></div>
+    <div
+      ref={overlayRef}
+      role="status"
+      aria-live="polite"
+      aria-label={`Loading portfolio ${percent} percent`}
+      className="fixed inset-0 z-[100] bg-[#eaeae6] text-[#111110] flex flex-col justify-between p-6 sm:p-10 drafting-grid overflow-hidden"
+    >
+      {/* Top corner drafting registration marks */}
+      <div className="flex items-center justify-between">
+        <span className="crosshair text-[#111110]/60" />
+        <span className="font-coord text-[11px] uppercase tracking-[0.2em] text-[#55554f]">
+          Jagadeeshwaran
+        </span>
+        <span className="crosshair text-[#111110]/60" />
+      </div>
+
+      {/* Centered precision geometric aperture */}
+      <div
+        ref={centerRef}
+        className="flex flex-col items-center justify-center gap-6"
+      >
+        <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+          <div className="absolute inset-0 rounded-full border border-[#111110]/15" />
+          <div className="absolute inset-0 rounded-full border-t-2 border-r border-[#ff3b1f] animate-orbit-reverse" />
+          <div className="absolute inset-3.5 rounded-full border border-dashed border-[#111110]/25 animate-orbit-slow" />
+          <span className="crosshair text-[#111110]" />
+        </div>
+
+        <div className="w-44 h-[2px] bg-[#111110]/12 overflow-hidden">
+          <div
+            ref={barRef}
+            className="h-full w-full bg-[#ff3b1f] origin-left"
+            style={{ transform: 'scaleX(0)' }}
+          />
+        </div>
+      </div>
+
+      {/* Bottom bar with large tabular percentage anchored bottom-right */}
+      <div className="flex items-end justify-between gap-4">
+        <span className="font-coord text-[11px] text-[#55554f]">
+          01 / Portfolio Index
+        </span>
+        <div
+          ref={counterRef}
+          className="font-display text-[68px] sm:text-[108px] leading-[0.85] text-[#111110] tabular-nums select-none"
+        >
+          {formatPreloaderProgress(percent)}
+          <span className="text-[#ff3b1f] text-[32px] sm:text-[48px] ml-1 align-top">
+            %
+          </span>
+        </div>
+      </div>
     </div>
   );
-};
-
-const styles = {
-  loadingContainer: {
-    width: '100%',
-    height: '100%',
-    display: 'flex',
-    flexDirection: 'column' as 'column',
-    zIndex: 9999,
-    justifyContent: 'center',
-    alignItems: 'center',
-    position: 'fixed' as 'fixed', // Use fixed position to cover the viewport
-    top: 0,
-    left: 0,
-    backgroundColor: '#000000',
-    transition: 'background-color 5s linear',
-    overflow: 'hidden',
-  },
-  loadingText: {
-    fontSize: '3em',
-    color: 'white',
-    zIndex: 10000, // Ensure it's on top of the container
-  },
-  loadingLine: {
-    width: '0%', // Start with width 0
-    height: '4px',
-    backgroundColor: 'white',
-    zIndex: 9998, // Ensure it's below the text
-    marginTop: '200px',
-    left: '10%',
-    position: 'absolute' as 'absolute', // Use absolute positioning to keep it at the bottom
-
-  },
 };
 
 export default LoadingScreen;

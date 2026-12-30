@@ -1,204 +1,233 @@
-@tailwind base; 
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Hide scrollbar for all browsers */
-body::-webkit-scrollbar {
-  display: none; /* Chrome, Safari */
+/* Active curated fonts in public/fonts/active/ */
+@font-face {
+  font-family: 'CreatoDisplay';
+  src: url('/fonts/active/CreatoDisplay-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CreatoDisplay';
+  src: url('/fonts/active/CreatoDisplay-RegularItalic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CreatoDisplay';
+  src: url('/fonts/active/CreatoDisplay-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CreatoDisplay';
+  src: url('/fonts/active/CreatoDisplay-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CreatoDisplay';
+  src: url('/fonts/active/CreatoDisplay-ExtraBold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Coolvetica';
+  src: url('/fonts/active/Coolvetica Rg.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Coolvetica Cond';
+  src: url('/fonts/active/Coolvetica Rg Cond.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --canvas: #eaeae6;
+  --surface: #f4f4f0;
+  --ink: #111110;
+  --ink-muted: #55554f;
+  --rule: rgba(17, 17, 16, 0.11);
+  --rule-strong: rgba(17, 17, 16, 0.22);
+  --cutaway: #141413;
+  --cutaway-ink: #eaeae6;
+  --accent: #ff3b1f;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: clip;
 }
 
 body {
-  
- /* Firefox */
-  -ms-overflow-style: none; /* Internet Explorer/Edge */
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: 'CreatoDisplay', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
-.portfolio0{
-  background-image: url('../styles/assets/portfolioItem1.png');
-}
-.portfolio1{
-  background-image: url('../styles/assets/portfolioItem3.png');
-  height: 260px;
-}
-.portfolio2{
-  background-image: url('../styles/assets/portfolioItem2.png');
-}.portfolio3{
-  background-image: none;
-  border: transparent;
-  height: 0px;
-}.portfolio4{
-  background-image: none;
-  border: transparent;
-  height: 0px;
-}.portfolio5{
-  background-image: none;
-  border: transparent;
-  height: 0px;
+.font-display {
+  font-family: 'Coolvetica', 'CreatoDisplay', sans-serif;
+  letter-spacing: 0.012em;
 }
 
-/* Add scroll effect */
-body {
-  overflow: auto;
-
+.font-coord {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Optional: customize scrollbar appearance if needed */
-/* For Chrome, Safari */
+/* Precision architectural drafting grid */
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 16, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 16, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.drafting-dots {
+  background-image: radial-gradient(rgba(17, 17, 16, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Frosted bone-grey header surface once scrolled */
+.nav-frosted {
+  background: rgba(234, 234, 230, 0.82);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border-bottom: 1px solid rgba(17, 17, 16, 0.1);
+}
+
+/* Subtle inverted cutaway frame with clean elevation */
+.cutaway-panel {
+  background: #141413;
+  color: #eaeae6;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 28px 64px -26px rgba(17, 17, 16, 0.42);
+}
+
+/* Measured contrast scrim over dark project photography */
+.cutaway-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 11, 0.72) 0%,
+    rgba(12, 12, 11, 0.14) 38%,
+    rgba(12, 12, 11, 0.78) 72%,
+    rgba(12, 12, 11, 0.96) 100%
+  );
+}
+
+/* Prevent accidental text selection while dragging project map nodes */
+body.is-node-dragging,
+body.is-node-dragging * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grabbing !important;
+}
+
+/* Registration crosshair motif helper */
+.crosshair {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+}
+
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background-color: currentColor;
+}
+
+.crosshair::before {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.crosshair::after {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+@keyframes subtleOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: subtleOrbit 42s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: subtleOrbit 28s linear infinite reverse;
+}
+
+/* Focus ring honoring vermilion accent */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-orbit-slow,
+  .animate-orbit-reverse {
+    animation: none;
+  }
+}
+
+::selection {
+  background: rgba(255, 59, 31, 0.22);
+  color: #111110;
+}
+
 ::-webkit-scrollbar {
-  width: 0;
-  background: transparent; /* Optionally, set background color */
+  width: 8px;
+  height: 8px;
 }
 
-/* For Firefox */
 ::-webkit-scrollbar-track {
-  background: transparent; /* Optionally, set background color */
+  background: #eaeae6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: transparent; /* Optionally, set thumb color */
+  background: rgba(17, 17, 16, 0.22);
+  border-radius: 999px;
 }
 
-
-@keyframes fadeDown {
-  from {
-    transform: translateY(0%);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.animate-fade-down {
-  animation-name: fadeDown;
-  animation-duration: 0.3s; /* Adjust duration as needed */
-  animation-timing-function: ease-in-out; /* Adjust timing function as needed */
-  animation-fill-mode: forwards;
-}
-
-
-@keyframes fadeUP {
-  from {
-    transform: translateY(0);
-    opacity: 1;
-  }
-
-  to {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-
-}
-
-.animate-fade-up {
-  animation-name: fadeUP;
-  animation-duration: 0.3s; /* Adjust duration as needed */
-  animation-timing-function: ease-in-out; /* Adjust timing function as needed */
-  animation-fill-mode: forwards;
-}
-
-
-
-.overflow-scroll {
-  scroll-behavior: smooth;
-}
-
-
-
-
-
-/* Global Stylesheet */
-.custom-cursorbar {
-  border-radius: 50%;
-}
-
-
-
-.social-icons-container.open {
-  right: 0;
-}
-
-.social-icon {
-  width: 40px;
-  height: 40px;
-  background-color: #ccc;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.social-icon svg {
-  width: 80%;
-  height: 80%;
-  fill: #fff;
-}
-
-
-    
-  .logo-container {
-
-    position: relative;
-    margin-top: 20px;
-    margin-left: 0;
-
-  }
-
-  .logo-container:before {
-    content: "";
-    position: absolute;
-    top: calc(80% - 2px);
-    width: 100%;
-    height: 2px;
-    transform-origin: center center;
-    transform: scaleX(0);
-  }
-
-  .lineanime{
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height:2px;
-    animation: line-animation 2.5s ease infinite alternate;
-  }
-  /* Define custom properties for clip path position */
-  h1#page-logo {
-    font: bold 2rem 'poppins', sans-serif;
-  }
-  
-    
-    h1#page-logo{
-      font-size: 20px;
-    }
-
-
-@keyframes line-animation {
-  0% {
-    transform: scaleX(.25);
-    top: 100%;
-    left: 0;
-  }
-
-  50% {
-    transform: scaleX(1);
-    left: 0;
-  }
-
-  100% {
-    transform: scaleX(0.7);
-
-    top: 100%;
-    left: 0;
-  }
-}
-
-
-.fade-in {
-  opacity: 0;
-  transition: opacity 0.5s ease-in-out; /* Adjust animation duration */
-}
-
-.fade-in.show {
-  opacity: 1;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 17, 16, 0.42);
 }
