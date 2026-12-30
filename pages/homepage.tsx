@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
 import { FaArrowRight } from "react-icons/fa";
-import LoadingScreen from "./Loadingscreen";
+import LoadingScreen from "../components/Loadingscreen";
 import { BiDownload } from "react-icons/bi";
 
 
