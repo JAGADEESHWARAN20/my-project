@@ -6,18 +6,21 @@ interface LoadingScreenProps {
   onComplete: () => void;
 }
 
+const CIRCLE_RADIUS = 54;
+const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * CIRCLE_RADIUS;
+
 const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
   const [percent, setPercent] = useState(0);
   const overlayRef = useRef<HTMLDivElement>(null);
   const centerRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<SVGCircleElement>(null);
   const counterRef = useRef<HTMLDivElement>(null);
   const completedRef = useRef(false);
 
   useEffect(() => {
     const overlay = overlayRef.current;
     const center = centerRef.current;
-    const bar = barRef.current;
+    const ring = ringRef.current;
     const counter = counterRef.current;
 
     const progressState = { value: 0 };
@@ -29,12 +32,15 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
     tl.add({
       targets: progressState,
       value: 100,
-      duration: 1550,
+      duration: 1450,
       round: 1,
       update: () => {
-        setPercent(progressState.value);
-        if (bar) {
-          bar.style.transform = `scaleX(${progressState.value / 100})`;
+        const val = progressState.value;
+        setPercent(val);
+        if (ring) {
+          ring.style.strokeDashoffset = String(
+            CIRCLE_CIRCUMFERENCE * (1 - val / 100),
+          );
         }
       },
     });
@@ -44,11 +50,11 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         {
           targets: center,
           opacity: [1, 0],
-          scale: [1, 0.92],
-          duration: 300,
+          scale: [1, 0.9],
+          duration: 280,
           easing: 'easeInQuad',
         },
-        '+=60',
+        '+=50',
       );
     }
 
@@ -57,11 +63,11 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         {
           targets: counter,
           opacity: [1, 0],
-          translateY: [0, -16],
-          duration: 280,
+          translateY: [0, -14],
+          duration: 260,
           easing: 'easeInQuad',
         },
-        '-=260',
+        '-=240',
       );
     }
 
@@ -70,7 +76,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         {
           targets: overlay,
           translateY: ['0%', '-100%'],
-          duration: 620,
+          duration: 600,
           easing: 'easeInOutQuart',
           complete: () => {
             if (!completedRef.current) {
@@ -97,49 +103,55 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
       role="status"
       aria-live="polite"
       aria-label={`Loading portfolio ${percent} percent`}
-      className="fixed inset-0 z-[100] bg-[#eaeae6] text-[#111110] flex flex-col justify-between p-6 sm:p-10 drafting-grid overflow-hidden"
+      className="fixed inset-0 z-[100] bg-[#eaeae6] text-[#111110] flex flex-col justify-between p-6 sm:p-10 lg:p-12 drafting-grid overflow-hidden"
     >
-      {/* Top corner drafting registration marks */}
+      {/* Top edge signature */}
       <div className="flex items-center justify-between">
-        <span className="crosshair text-[#111110]/60" />
-        <span className="font-coord text-[11px] uppercase tracking-[0.2em] text-[#55554f]">
-          Jagadeeshwaran
-        </span>
-        <span className="crosshair text-[#111110]/60" />
+        <span className="font-display text-lg text-[#111110]">Jagadeeshwaran</span>
+        <span className="text-[12px] text-[#55554f]">Portfolio</span>
       </div>
 
-      {/* Centered precision geometric aperture */}
-      <div
-        ref={centerRef}
-        className="flex flex-col items-center justify-center gap-6"
-      >
-        <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
-          <div className="absolute inset-0 rounded-full border border-[#111110]/15" />
-          <div className="absolute inset-0 rounded-full border-t-2 border-r border-[#ff3b1f] animate-orbit-reverse" />
-          <div className="absolute inset-3.5 rounded-full border border-dashed border-[#111110]/25 animate-orbit-slow" />
-          <span className="crosshair text-[#111110]" />
-        </div>
-
-        <div className="w-44 h-[2px] bg-[#111110]/12 overflow-hidden">
-          <div
-            ref={barRef}
-            className="h-full w-full bg-[#ff3b1f] origin-left"
-            style={{ transform: 'scaleX(0)' }}
-          />
+      {/* Single centered circular radial progress loader (no secondary bar) */}
+      <div ref={centerRef} className="flex items-center justify-center">
+        <div className="relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
+          <svg
+            viewBox="0 0 128 128"
+            className="w-full h-full -rotate-90"
+            aria-hidden="true"
+          >
+            <circle
+              cx="64"
+              cy="64"
+              r={CIRCLE_RADIUS}
+              fill="none"
+              stroke="rgba(17,17,16,0.12)"
+              strokeWidth="1.5"
+            />
+            <circle
+              ref={ringRef}
+              cx="64"
+              cy="64"
+              r={CIRCLE_RADIUS}
+              fill="none"
+              stroke="#ff3b1f"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeDasharray={CIRCLE_CIRCUMFERENCE}
+              strokeDashoffset={CIRCLE_CIRCUMFERENCE}
+            />
+          </svg>
+          <span className="crosshair absolute text-[#111110]/55" />
         </div>
       </div>
 
-      {/* Bottom bar with large tabular percentage anchored bottom-right */}
-      <div className="flex items-end justify-between gap-4">
-        <span className="font-coord text-[11px] text-[#55554f]">
-          01 / Portfolio Index
-        </span>
+      {/* Bottom-right large tabular percentage */}
+      <div className="flex items-end justify-end">
         <div
           ref={counterRef}
-          className="font-display text-[68px] sm:text-[108px] leading-[0.85] text-[#111110] tabular-nums select-none"
+          className="font-display text-[72px] sm:text-[116px] leading-[0.84] text-[#111110] tabular-nums select-none"
         >
           {formatPreloaderProgress(percent)}
-          <span className="text-[#ff3b1f] text-[32px] sm:text-[48px] ml-1 align-top">
+          <span className="text-[#ff3b1f] text-[34px] sm:text-[52px] ml-1 align-top">
             %
           </span>
         </div>

@@ -4,6 +4,7 @@ import {
   buildCubicBezierPath,
   buildNodeEdges,
   clampNodePosition,
+  computeDockScale,
   formatCoord,
   formatPreloaderProgress,
   getProjectNeighbors,
@@ -76,4 +77,11 @@ test('formatCoord, formatPreloaderProgress, and shouldSkipPreloader behave predi
   assert.equal(shouldSkipPreloader('?autostart=1', false), true);
   assert.equal(shouldSkipPreloader('', true), true);
   assert.equal(shouldSkipPreloader('', false), false);
+});
+
+test('computeDockScale magnifies hovered item and smoothly decays across neighbors', () => {
+  assert.equal(computeDockScale(null, 2), 1);
+  assert.equal(computeDockScale(2, 2, 1.5, 2), 1.5);
+  assert.ok(computeDockScale(2, 3, 1.5, 2) > 1 && computeDockScale(2, 3, 1.5, 2) < 1.5);
+  assert.equal(computeDockScale(2, 5, 1.5, 2), 1);
 });

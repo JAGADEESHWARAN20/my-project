@@ -50,7 +50,7 @@ export const MethodizedFluxChapter: React.FC = () => {
       ref={sectionRef}
       className="relative w-full min-h-[100svh] bg-[#e2e2dc] text-[#111110] border-t border-[#111110]/12 flex items-center pt-24 pb-20 lg:pt-20 lg:pb-12 scroll-mt-0"
     >
-      <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className="w-full px-6 md:px-12 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Left: Bespoke physical modular acrylic visual + interactive SVG schematic overlay */}
         <div className="lg:col-span-6 relative">
           <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#eaeae6] border border-[#111110]/14">
@@ -92,10 +92,10 @@ export const MethodizedFluxChapter: React.FC = () => {
                   x="88"
                   y="94"
                   fill="#111110"
-                  fontSize="10"
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  fontSize="11"
+                  fontFamily="CreatoDisplay, system-ui, sans-serif"
                 >
-                  01 / PRIMITIVES
+                  Primitives
                 </text>
               </g>
 
@@ -117,10 +117,10 @@ export const MethodizedFluxChapter: React.FC = () => {
                   x="390"
                   y="246"
                   fill="#111110"
-                  fontSize="10"
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  fontSize="11"
+                  fontFamily="CreatoDisplay, system-ui, sans-serif"
                 >
-                  02 / FLUX ROUTE
+                  Flux State Flow
                 </text>
               </g>
 
@@ -150,10 +150,10 @@ export const MethodizedFluxChapter: React.FC = () => {
                   x="332"
                   y="112"
                   fill="#111110"
-                  fontSize="10"
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  fontSize="11"
+                  fontFamily="CreatoDisplay, system-ui, sans-serif"
                 >
-                  03 / RUNTIME
+                  Runtime
                 </text>
               </g>
             </svg>
@@ -190,8 +190,8 @@ export const MethodizedFluxChapter: React.FC = () => {
         {/* Right: Narrative copy & interactive stepped pillars */}
         <div className="lg:col-span-6 flex flex-col gap-8">
           <div className="flex flex-col gap-3">
-            <p className="font-coord text-[11px] uppercase tracking-[0.16em] text-[#55554f]">
-              03 / {FEATURED_SYSTEM.eyebrow}
+            <p className="text-[13px] text-[#55554f]">
+              {FEATURED_SYSTEM.eyebrow}
             </p>
             <h2 className="font-display text-4xl sm:text-6xl leading-[0.95] text-[#111110]">
               {FEATURED_SYSTEM.title}
@@ -210,38 +210,27 @@ export const MethodizedFluxChapter: React.FC = () => {
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-pressed={isActive}
-                  className="w-full py-5 text-left flex items-start gap-5 transition-colors group"
+                  className="w-full py-5 text-left flex flex-col gap-1.5 transition-colors group"
                 >
-                  <span
-                    className={`font-coord text-[12px] pt-1 transition-colors shrink-0 ${
-                      isActive
-                        ? 'text-[#ff3b1f]'
-                        : 'text-[#55554f] group-hover:text-[#111110]'
-                    }`}
-                  >
-                    {pillar.index}
-                  </span>
-                  <div className="flex-1 flex flex-col gap-1.5">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3
-                        className={`font-display text-2xl leading-none transition-colors ${
-                          isActive ? 'text-[#111110]' : 'text-[#55554f] group-hover:text-[#111110]'
-                        }`}
-                      >
-                        {pillar.title}
-                      </h3>
-                      <span className="hidden sm:inline font-coord text-[11px] text-[#55554f]">
-                        {isActive ? 'Active' : ''}
-                      </span>
-                    </div>
-                    <p
-                      className={`text-[13px] transition-colors ${
-                        isActive ? 'text-[#111110]/85' : 'text-[#55554f]/75'
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3
+                      className={`font-display text-2xl leading-none transition-colors ${
+                        isActive ? 'text-[#111110]' : 'text-[#55554f] group-hover:text-[#111110]'
                       }`}
                     >
-                      {isActive ? pillar.description : pillar.tagline}
-                    </p>
+                      {pillar.title}
+                    </h3>
+                    {isActive && (
+                      <span className="w-2 h-2 bg-[#ff3b1f] shrink-0" aria-hidden="true" />
+                    )}
                   </div>
+                  <p
+                    className={`text-[14px] leading-[1.55] transition-colors ${
+                      isActive ? 'text-[#111110]/85' : 'text-[#55554f]/75'
+                    }`}
+                  >
+                    {isActive ? pillar.description : pillar.tagline}
+                  </p>
                 </button>
               );
             })}

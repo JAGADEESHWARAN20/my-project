@@ -164,3 +164,16 @@ export function shouldSkipPreloader(
   const params = new URLSearchParams(normalized);
   return params.get('autostart') === '1';
 }
+
+export function computeDockScale(
+  pointerIndex: number | null,
+  itemIndex: number,
+  maxScale = 1.48,
+  radius = 2.1,
+): number {
+  if (pointerIndex === null || !Number.isFinite(pointerIndex)) return 1;
+  const distance = Math.abs(pointerIndex - itemIndex);
+  if (distance >= radius) return 1;
+  const normalized = Math.cos((distance / radius) * (Math.PI / 2));
+  return Math.round((1 + (maxScale - 1) * normalized) * 1000) / 1000;
+}

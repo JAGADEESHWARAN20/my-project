@@ -13,7 +13,7 @@ import {
   TOOLS_BY_ID,
   type ProjectItem,
 } from '../../lib/portfolioData';
-import { getProjectNeighbors, formatCoord } from '../../lib/geometry';
+import { getProjectNeighbors } from '../../lib/geometry';
 import { ToolIcon } from '../../components/ToolIcon';
 import { useSiteTransition } from '../../components/TransitionProvider';
 
@@ -89,7 +89,7 @@ export default function ProjectCaseStudy({
         ref={rootRef}
         className="min-h-screen w-full bg-[#eaeae6] text-[#111110] drafting-grid pt-24 sm:pt-28"
       >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-10">
+        <div className="w-full px-6 md:px-12 lg:px-16">
           {/* Breadcrumb return control */}
           <div
             data-case-reveal
@@ -104,9 +104,8 @@ export default function ProjectCaseStudy({
               <span>Back to Project Map</span>
             </button>
 
-            <span className="font-coord text-[11px] text-[#55554f]">
-              Node {project.index} / x:{formatCoord(project.nodePos.x * 10)} y:
-              {formatCoord(project.nodePos.y * 5.6)}
+            <span className="text-[13px] text-[#55554f]">
+              {project.category} · {project.scope}
             </span>
           </div>
 
@@ -232,22 +231,18 @@ export default function ProjectCaseStudy({
             className="py-16 sm:py-24 divide-y divide-[#111110]/12"
           >
             <div className="pb-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline">
-              <div className="lg:col-span-4 flex items-baseline gap-3">
-                <span className="font-coord text-[11px] text-[#ff3b1f]">01</span>
-                <h2 className="font-display text-3xl text-[#111110]">Overview</h2>
-              </div>
+              <h2 className="lg:col-span-4 font-display text-3xl text-[#111110]">
+                Overview
+              </h2>
               <p className="lg:col-span-8 text-[17px] leading-[1.68] text-[#111110]/85 max-w-[65ch]">
                 {project.overview}
               </p>
             </div>
 
             <div className="py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline">
-              <div className="lg:col-span-4 flex items-baseline gap-3">
-                <span className="font-coord text-[11px] text-[#ff3b1f]">02</span>
-                <h2 className="font-display text-3xl text-[#111110]">
-                  Architecture
-                </h2>
-              </div>
+              <h2 className="lg:col-span-4 font-display text-3xl text-[#111110]">
+                Architecture
+              </h2>
               <div className="lg:col-span-8 flex flex-col gap-5 max-w-[65ch]">
                 <p className="text-[17px] leading-[1.68] text-[#111110]/85">
                   {project.architecture}
@@ -255,9 +250,7 @@ export default function ProjectCaseStudy({
                 <ul className="flex flex-col gap-2.5 text-[15px] text-[#55554f]">
                   {project.details.map((detail) => (
                     <li key={detail} className="flex items-start gap-3">
-                      <span className="font-coord text-[11px] text-[#ff3b1f] pt-1">
-                        —
-                      </span>
+                      <span className="text-[#ff3b1f]">—</span>
                       <span>{detail}</span>
                     </li>
                   ))}
@@ -266,10 +259,9 @@ export default function ProjectCaseStudy({
             </div>
 
             <div className="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline">
-              <div className="lg:col-span-4 flex items-baseline gap-3">
-                <span className="font-coord text-[11px] text-[#ff3b1f]">03</span>
-                <h2 className="font-display text-3xl text-[#111110]">Outcome</h2>
-              </div>
+              <h2 className="lg:col-span-4 font-display text-3xl text-[#111110]">
+                Outcome
+              </h2>
               <p className="lg:col-span-8 text-[17px] leading-[1.68] text-[#111110]/85 max-w-[65ch]">
                 {project.outcome}
               </p>
@@ -305,7 +297,7 @@ export default function ProjectCaseStudy({
           aria-label="Adjacent case studies"
           className="w-full bg-[#141413] text-[#eaeae6] mt-0"
         >
-          <div className="max-w-[1440px] mx-auto px-6 sm:px-10 py-14 sm:py-20 grid grid-cols-1 sm:grid-cols-2 gap-10">
+          <div className="w-full px-6 md:px-12 lg:px-16 py-14 sm:py-20 grid grid-cols-1 sm:grid-cols-2 gap-10">
             <button
               type="button"
               onClick={() =>

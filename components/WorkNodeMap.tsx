@@ -21,7 +21,6 @@ import {
   buildNodeEdges,
   clampNodePosition,
   filterProjectsByCategory,
-  formatCoord,
   isClickNotDrag,
   isSameNodePositions,
   normalizeNodePositions,
@@ -55,7 +54,7 @@ const CookieBannerPreview: React.FC = () => (
 );
 
 export const WorkNodeMap: React.FC = () => {
-  const { navigateWithCurtain, coordinatesEnabled } = useSiteTransition();
+  const { navigateWithCurtain } = useSiteTransition();
   const [category, setCategory] = useState<ProjectCategory>('All');
   const [viewMode, setViewMode] = useState<'map' | 'index'>('map');
   const [positions, setPositions] = useState<Record<string, NodeCoord>>(
@@ -239,15 +238,15 @@ export const WorkNodeMap: React.FC = () => {
       id="work"
       className="relative w-full bg-[#eaeae6] text-[#111110] border-t border-[#111110]/12 py-20 sm:py-28"
     >
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10">
+      <div className="w-full px-6 md:px-12 lg:px-16">
         {/* Section header & clean single-line controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div className="flex flex-col gap-2">
-            <p className="font-coord text-[11px] uppercase tracking-[0.16em] text-[#55554f]">
-              02 / Selected Work
+          <div className="flex flex-col gap-1.5">
+            <p className="text-[13px] text-[#55554f]">
+              Selected Work
             </p>
             <h2 className="font-display text-4xl sm:text-6xl leading-[0.96] text-[#111110]">
-              Project Constellation
+              Project Map
             </h2>
           </div>
 
@@ -445,13 +444,11 @@ export const WorkNodeMap: React.FC = () => {
                       {project.title}
                     </span>
                     <span
-                      className={`font-coord text-[10px] whitespace-nowrap ${
-                        isActive ? 'text-[#eaeae6]/65' : 'text-[#55554f]'
+                      className={`text-[11px] whitespace-nowrap ${
+                        isActive ? 'text-[#eaeae6]/68' : 'text-[#55554f]'
                       }`}
                     >
-                      {coordinatesEnabled
-                        ? `x:${formatCoord(pos.x * 10)} y:${formatCoord(pos.y * 5.6)}`
-                        : project.category}
+                      {project.category}
                     </span>
                   </span>
                 </button>
@@ -485,10 +482,8 @@ export const WorkNodeMap: React.FC = () => {
               )}
               <div className="absolute inset-0 cutaway-scrim pointer-events-none" />
 
-              <div className="absolute top-4 inset-x-4 flex items-center justify-between text-[11px] font-coord text-[#eaeae6]/75">
-                <span>
-                  {activeProject.index} / {activeProject.category}
-                </span>
+              <div className="absolute top-4 inset-x-4 flex items-center justify-between text-[12px] text-[#eaeae6]/80">
+                <span>{activeProject.category}</span>
                 <span>{activeProject.scope}</span>
               </div>
 

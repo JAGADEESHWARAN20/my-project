@@ -2,6 +2,7 @@ import type { Config } from 'tailwindcss';
 
 const config: Config = {
   content: [
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './lib/**/*.{js,ts,jsx,tsx,mdx}',
@@ -9,16 +10,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: '#06070A',
-        surface: 'rgba(255, 255, 255, 0.035)',
+        canvas: '#EAEAE6',
+        surface: '#F4F4F0',
+        obsidian: '#141413',
         ink: {
-          DEFAULT: '#F4F4F5',
-          muted: '#A1A1AA',
-          subtle: '#71717A',
+          DEFAULT: '#111110',
+          muted: '#55554F',
+          subtle: '#76766E',
         },
-        cobalt: {
-          DEFAULT: '#3B82F6',
-          hover: '#60A5FA',
+        vermilion: {
+          DEFAULT: '#FF3B1F',
+          hover: '#E02E14',
         },
       },
       fontFamily: {

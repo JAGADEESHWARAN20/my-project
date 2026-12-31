@@ -27,7 +27,7 @@ export const Navbar: React.FC = () => {
         scrolled ? 'nav-frosted' : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-8">
+      <div className="w-full px-6 md:px-12 lg:px-16 h-16 sm:h-[72px] flex items-center justify-between gap-8">
         <a
           href="#top"
           onClick={(e) => {
